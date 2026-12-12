@@ -1,55 +1,125 @@
-# ecommerce-laravel-fullstack
+# Laravel E-Commerce Project
 
-# Link : http://vampireecommerce.herokuapp.com
+## 1\. Project Overview
 
-This repo is based on the [youtube series](https://www.youtube.com/playlist?list=PLEhEHUEU3x5oPTli631ZX9cxl6cU_sDaR) by [@drehimself](https://github.com/drehimself)
+This project is a Laravel-based e-commerce application that provides product browsing, shopping cart, checkout, categories, tags, and administration functionality.
 
-## Features
+## 2\. Technology Stack
 
--   Fully functional E-commerce website front-end and back-end built from scratch.
--   Using laravel voyager as an admin panel for the site.
--   javascript, jquery, bootstrap and css for the front-end.
--   Intelligent searching mechanism for products.
--   Awesome Cart package that uses session.
--   An artisan command to seed the database with all neccessary dummy data, even for voyager tables (php artisan ecommerce:install).
--   Different user roles and privileges.
--   Categories, tags and price filtering for easier search for products.
--   And much more features.
+* PHP 8.2
+* Laravel 9
+* MySQL
+* Composer
+* PHPUnit
+* Laravel Debugbar (development and performance inspection)
 
----
+## 3\. Installation
 
-## Installation Guide
 
-1. clone this repo to your local machine: `git clone https://github.com/mhmdomer/ecommerce-laravel.git && cd ecommerce-laravel`
-1. copy `.example.env` to `.env` file: `cp .example.env .env`
-1. create a new database and add the database credentials to your `.env` file
-1. run `composer install`
-1. run `npm install && npm run dev`
-1. run `php artisan key:generate`
-1. run `php artisan ecommerce:install`
-1. run `php artisan serve` and then visit `http://127.0.0.1:8000/`
-1. credentials to access admin panel (email: `admin@admin.com`, password: `password`)
-1. after you login as admin, you can access the admin page from `http://127.0.0.1:8000/admin`
--   Home Page
 
-![Screenshot (35)](https://user-images.githubusercontent.com/39973541/68545143-e8aeb280-03d2-11ea-8bb1-1c245150e432.png)
+1\. Clone or download the project.
 
--   Shopping Page
+2\. Install PHP dependencies:
 
-![Screenshot (36)](https://user-images.githubusercontent.com/39973541/68545195-5bb82900-03d3-11ea-801f-40d1f8c3334a.png)
+&#x20;  ```bash
 
--   Cart Page
+&#x20;  composer install
 
-![Screenshot (37)](https://user-images.githubusercontent.com/39973541/68545206-82765f80-03d3-11ea-8c5d-95ce0fc68e83.png)
+&#x20;  ```
 
--   Checkout page
+3\. Copy `.example.env` to `.env`:
 
-![Screenshot (38)](https://user-images.githubusercontent.com/39973541/68545217-9a4de380-03d3-11ea-8a97-18057d9ea3f2.png)
+&#x20;  ```bash
 
--   Admin Orders BREAD
+&#x20;  copy .example.env .env
 
-![Screenshot (33)](https://user-images.githubusercontent.com/39973541/68546326-ab035700-03dd-11ea-860c-7912775e2359.png)
+&#x20;  ```
 
--   Admin Products BREAD
+4\. Configure your database credentials in `.env`.
 
-![Screenshot (34)](https://user-images.githubusercontent.com/39973541/68546338-d4bc7e00-03dd-11ea-9934-4c7329435f8a.png)
+5\. Generate the application key:
+
+&#x20;  ```bash
+
+&#x20;  php artisan key:generate
+
+&#x20;  ```
+
+6\. Install the e-commerce database and basic functionalities:
+
+&#x20;  ```bash
+
+&#x20;  php artisan ecommerce:install
+
+&#x20;  ```
+
+7\. Install frontend dependencies and compile assets:
+
+&#x20;  ```bash
+
+&#x20;  npm install
+
+&#x20;  npm run dev
+
+&#x20;  ```
+
+8\. Start the development server:
+
+&#x20;  ```bash
+
+&#x20;  php artisan serve
+
+&#x20;  ```
+
+## 4\. Testing
+
+Run the PHPUnit test suite:
+
+vendor/bin/phpunit
+
+Latest validation:
+
+* 5 tests passed.
+* 8 assertions passed.
+
+## 5\. Performance Optimization
+
+The homepage controller was optimized to retrieve nine random products in one query instead of executing two separate product queries.
+
+Measured average response time:
+
+* Before: 1481.21 ms
+* After: 1388.26 ms
+* Approximate improvement: 6.27%
+
+These are local measurements and may vary by environment.
+
+## 6\. Reports
+
+The `reports/` directory contains:
+
+* SECURITY\_REPORT.md
+* PERFORMANCE\_REPORT.md
+* DATABASE\_REPORT.md
+* CODE\_REVIEW\_REPORT.md
+* TESTING\_REPORT.md
+* IMPROVEMENTS.md
+
+Additional review notes:
+
+* initial-review.md
+* fixes-and-validation.md
+* dependency-audit.md
+* final-status.md
+
+## 7\. Important Security Notes
+
+The project still has unresolved security and dependency risks. In particular, cart price validation, payment verification, and vulnerable dependencies require further work.
+
+Do not use the application in production without addressing the outstanding findings.
+
+## 8\. Development Notes
+
+* Keep database credentials and application keys out of version control.
+* Use a separate database for testing and performance benchmarking.
+* Review dependency advisories regularly.

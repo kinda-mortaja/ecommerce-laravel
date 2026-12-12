@@ -2,17 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Product;
 
 class WelcomePageController extends Controller
 {
     public function index()
     {
-        $products = Product::inRandomOrder()->take(6)->get();
-        $hotProducts = Product::inRandomOrder()->take(3)->get();
+        $randomProducts = Product::inRandomOrder()->take(9)->get();
+
+        $products = $randomProducts->take(6);
+        $hotProducts = $randomProducts->slice(6, 3);
+
         return view('welcome')->with([
-            'products'=> $products,
+            'products' => $products,
             'hotProducts' => $hotProducts
         ]);
     }
