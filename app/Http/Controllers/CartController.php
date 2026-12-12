@@ -45,10 +45,15 @@ class CartController extends Controller
     }
 
     public function destroy($id, $cart) {
-        if($cart == 'default')
-        Cart::instance('default')->remove($id);
-        else if($cart = 'saveForLater')
-        Cart::instance('saveForLater')->remove($id);
+        if ($cart == 'default') {
+            Cart::instance('default')->remove($id);
+            session()->forget('coupon');
+        } elseif ($cart == 'saveForLater') {
+            Cart::instance('saveForLater')->remove($id);
+        } else {
+            abort(404);
+        }
+
         session()->flash('success', 'item has been removed');
         return back();
     }

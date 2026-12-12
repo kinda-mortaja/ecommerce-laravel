@@ -18,12 +18,7 @@ class VisitsMiddleware
     public function handle($request, Closure $next)
     {
         if (!session('visited')) {
-            if (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-                $ipAddresses = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']);
-                $ipAddresses =  trim(end($ipAddresses));
-            } else {
-                $ipAddresses = $_SERVER['REMOTE_ADDR'];
-            }
+            $ipAddresses = $request->ip();
             $country = geoip($ipAddresses)->country;
             $visit = CountryVisit::firstOrCreate([
                 'country' => $country

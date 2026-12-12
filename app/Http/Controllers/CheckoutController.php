@@ -37,6 +37,10 @@ class CheckoutController extends Controller
 
     public function store(CheckoutRequest $request)
     {
+        if (Cart::instance('default')->count() == 0) {
+            return redirect()->route('cart.index')
+                ->withError('Your cart is empty. Please add products first.');
+        }
         if ($this->productsAreNoLongerAvailable()) {
             return back()->withError('Sorry, one of the items on your cart is no longer available');
         }

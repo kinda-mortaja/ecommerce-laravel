@@ -15,7 +15,7 @@ class AdminMiddleware
      */
     public function handle($request, Closure $next)
     {
-        if (!auth()->check() || !auth()->user()->role->name == 'admin') {
+        if (!auth()->check() || auth()->user()->role?->name !== 'admin') {
             abort(403, 'Sorry, You don\'t have permission to access this page');
         }
         return $next($request);
